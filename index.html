@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Christmas Card</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital@0;1&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#f0b73e"/><stop offset="1" stop-color="#b9791f"/></linearGradient>
+  </defs>
+  <symbol id="bell" viewBox="0 0 80 100">
+    <path d="M40 12C20 12 14 32 14 54c0 14-6 18-10 26h72c-4-8-10-12-10-26 0-22-6-42-26-42z" fill="url(#gold)"/>
+    <path d="M27 34q-4 18 0 30" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="40" cy="88" r="8" fill="#b9791f"/>
+    <path d="M40 12 22 2l4 16zM40 12 58 2l-4 16z" fill="#d62839"/>
+    <circle cx="40" cy="12" r="5" fill="#b3122b"/>
+    <ellipse cx="28" cy="8" rx="8" ry="3.5" fill="#1f9d55" transform="rotate(-25 28 8)"/>
+    <ellipse cx="52" cy="8" rx="8" ry="3.5" fill="#1f9d55" transform="rotate(25 52 8)"/>
+  </symbol>
+</svg>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"></div>
+<div class="ground" aria-hidden="true"></div>
+<div class="lights" id="lights" aria-hidden="true"><svg id="wire" preserveAspectRatio="none"></svg></div>
+<div class="hang" id="hang" aria-hidden="true"></div>
+
+<main>
+  <div class="hero">
+    <svg class="bell b1" width="56" height="70" aria-hidden="true"><use href="#bell"/></svg>
+    <h1>Merry Christmas</h1>
+    <svg class="bell b2" width="56" height="70" aria-hidden="true"><use href="#bell"/></svg>
+  </div>
+  <p class="sub">Type the name of your favourite person and send them a Christmas gift.</p>
+
+  <div class="scene" aria-hidden="true">
+    <svg class="santa" viewBox="0 0 140 190" width="150">
+      <path d="M18 190Q18 126 70 120Q122 126 122 190z" fill="#d62839"/>
+      <rect x="62" y="124" width="16" height="66" fill="#fff"/>
+      <rect x="18" y="160" width="104" height="12" fill="#2a1a14"/>
+      <rect x="60" y="158" width="20" height="16" rx="3" fill="url(#gold)"/>
+      <circle cx="70" cy="78" r="30" fill="#ffd5b5"/>
+      <circle cx="52" cy="86" r="6" fill="#ff9aa2" opacity=".55"/><circle cx="88" cy="86" r="6" fill="#ff9aa2" opacity=".55"/>
+      <path d="M36 78Q38 134 70 138Q102 134 104 78Q92 100 70 100Q48 100 36 78z" fill="#fff"/>
+      <ellipse cx="59" cy="94" rx="12" ry="7" fill="#fff"/><ellipse cx="81" cy="94" rx="12" ry="7" fill="#fff"/>
+      <circle cx="70" cy="86" r="5.5" fill="#f08a8a"/>
+      <circle cx="59" cy="72" r="2.8" fill="#222"/><circle cx="81" cy="72" r="2.8" fill="#222"/>
+      <path d="M52 64q7-5 14 0M74 64q7-5 14 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M34 62Q38 16 80 12Q112 10 106 62z" fill="#d62839"/>
+      <rect x="30" y="54" width="80" height="17" rx="8.5" fill="#fff"/>
+      <circle cx="98" cy="14" r="10" fill="#fff"/>
+    </svg>
+    <svg class="tree" viewBox="0 0 150 196" width="170">
+      <polygon class="star" points="75,6 81,24 100,24 85,35 91,53 75,42 59,53 65,35 50,24 69,24" fill="#ffe28a"/>
+      <polygon points="75,30 118,88 32,88" fill="#1f7a4d"/>
+      <polygon points="75,58 128,128 22,128" fill="#18683f"/>
+      <polygon points="75,88 138,166 12,166" fill="#145634"/>
+      <rect x="66" y="166" width="18" height="22" fill="#6b3f1d"/>
+      <path d="M50 66Q75 82 100 66M38 104Q75 124 112 104M26 144Q75 168 124 144" stroke="#ffe28a" stroke-width="2" fill="none" stroke-dasharray="1 7" stroke-linecap="round"/>
+      <circle class="orn" cx="68" cy="74" r="5" fill="#ff4d5e" style="color:#ff4d5e"/>
+      <circle class="orn" cx="88" cy="98" r="5" fill="#ffd166" style="color:#ffd166;animation-delay:-1s"/>
+      <circle class="orn" cx="56" cy="114" r="5" fill="#7ad7ff" style="color:#7ad7ff;animation-delay:-2s"/>
+      <circle class="orn" cx="98" cy="124" r="5" fill="#ff9ff3" style="color:#ff9ff3;animation-delay:-.5s"/>
+      <circle class="orn" cx="40" cy="150" r="5" fill="#5ee0a0" style="color:#5ee0a0;animation-delay:-1.5s"/>
+      <circle class="orn" cx="76" cy="148" r="5" fill="#ff4d5e" style="color:#ff4d5e;animation-delay:-2.4s"/>
+      <circle class="orn" cx="112" cy="154" r="5" fill="#ffd166" style="color:#ffd166;animation-delay:-.8s"/>
+    </svg>
+    <svg class="gifts" viewBox="0 0 120 120" width="120">
+      <rect x="8" y="60" width="62" height="56" rx="4" fill="#2e86de"/><rect x="34" y="60" width="10" height="56" fill="#ffd166"/><rect x="8" y="80" width="62" height="9" fill="#ffd166"/>
+      <path d="M39 60q-18-22-6-26 12-2 6 26zM39 60q18-22 6-26-12-2-6 26z" fill="#ffd166"/>
+      <rect x="64" y="78" width="48" height="38" rx="4" fill="#d62839"/><rect x="82" y="78" width="9" height="38" fill="#fff"/><rect x="64" y="92" width="48" height="8" fill="#fff"/>
+      <path d="M86 78q-14-16-4-19 9-1 4 19zM86 78q14-16 4-19-9-1-4 19z" fill="#fff"/>
+    </svg>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="card" id="card">
+      <div class="face">
+        <div class="holly" aria-hidden="true"><span>🔔</span><span>⭐</span><span>🔔</span></div>
+        <p class="merry">Merry Christmas</p>
+        <p class="to">To my dearest</p>
+        <p class="name" id="nameOut">Someone Special</p>
+        <p class="wish">May your life be filled with light, laughter and lots of joy. Merry Christmas!</p>
+        <p class="from" id="fromOut"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <label>Their name
+      <input type="text" id="nameIn" maxlength="24" placeholder="e.g. Riya" autocomplete="off">
+    </label>
+    <label>Your name (optional)
+      <input type="text" id="fromIn" maxlength="24" placeholder="With love..." autocomplete="off">
+    </label>
+    <button class="btn" id="share" type="button">🎁 Share Card</button>
+    <p class="msg" id="msg" role="status"></p>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
