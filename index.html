@@ -1,108 +1,293 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Christmas Card</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital@0;1&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <title>Everglow Noël — Send a Magical Christmas Gift Card</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081424">
+  <meta name="description" content="Create and send a personalised interactive Christmas gift card with falling snow, festive music, wax-sealed envelope reveal, and downloadable keepsake.">
+  <meta property="og:title" content="You Received a Christmas Gift Card ✨">
+  <meta property="og:description" content="Open your wax-sealed holiday card and unwrap a warm Christmas surprise.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238c1026'/%3E%3Cpath d='M32 10l5.5 14.5L52 30l-14.5 5.5L32 50l-5.5-14.5L12 30l14.5-5.5z' fill='%23f6d98b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#f0b73e"/><stop offset="1" stop-color="#b9791f"/></linearGradient>
-  </defs>
-  <symbol id="bell" viewBox="0 0 80 100">
-    <path d="M40 12C20 12 14 32 14 54c0 14-6 18-10 26h72c-4-8-10-12-10-26 0-22-6-42-26-42z" fill="url(#gold)"/>
-    <path d="M27 34q-4 18 0 30" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <circle cx="40" cy="88" r="8" fill="#b9791f"/>
-    <path d="M40 12 22 2l4 16zM40 12 58 2l-4 16z" fill="#d62839"/>
-    <circle cx="40" cy="12" r="5" fill="#b3122b"/>
-    <ellipse cx="28" cy="8" rx="8" ry="3.5" fill="#1f9d55" transform="rotate(-25 28 8)"/>
-    <ellipse cx="52" cy="8" rx="8" ry="3.5" fill="#1f9d55" transform="rotate(25 52 8)"/>
-  </symbol>
-</svg>
+<body data-theme="crimson">
+  <!-- Ambient Background Layers -->
+  <div class="sky-glow" aria-hidden="true"></div>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
-<canvas id="snow" aria-hidden="true"></canvas>
-<div class="aurora" aria-hidden="true"></div>
-<div class="ground" aria-hidden="true"></div>
-<div class="lights" id="lights" aria-hidden="true"><svg id="wire" preserveAspectRatio="none"></svg></div>
-<div class="hang" id="hang" aria-hidden="true"></div>
-
-<main>
-  <div class="hero">
-    <svg class="bell b1" width="56" height="70" aria-hidden="true"><use href="#bell"/></svg>
-    <h1>Merry Christmas</h1>
-    <svg class="bell b2" width="56" height="70" aria-hidden="true"><use href="#bell"/></svg>
+  <!-- Draped Fairy Lights -->
+  <div class="garland" id="garland" aria-hidden="true">
+    <svg id="garlandWire" preserveAspectRatio="none"></svg>
   </div>
-  <p class="sub">Type the name of your favourite person and send them a Christmas gift.</p>
 
-  <div class="scene" aria-hidden="true">
-    <svg class="santa" viewBox="0 0 140 190" width="150">
-      <path d="M18 190Q18 126 70 120Q122 126 122 190z" fill="#d62839"/>
-      <rect x="62" y="124" width="16" height="66" fill="#fff"/>
-      <rect x="18" y="160" width="104" height="12" fill="#2a1a14"/>
-      <rect x="60" y="158" width="20" height="16" rx="3" fill="url(#gold)"/>
-      <circle cx="70" cy="78" r="30" fill="#ffd5b5"/>
-      <circle cx="52" cy="86" r="6" fill="#ff9aa2" opacity=".55"/><circle cx="88" cy="86" r="6" fill="#ff9aa2" opacity=".55"/>
-      <path d="M36 78Q38 134 70 138Q102 134 104 78Q92 100 70 100Q48 100 36 78z" fill="#fff"/>
-      <ellipse cx="59" cy="94" rx="12" ry="7" fill="#fff"/><ellipse cx="81" cy="94" rx="12" ry="7" fill="#fff"/>
-      <circle cx="70" cy="86" r="5.5" fill="#f08a8a"/>
-      <circle cx="59" cy="72" r="2.8" fill="#222"/><circle cx="81" cy="72" r="2.8" fill="#222"/>
-      <path d="M52 64q7-5 14 0M74 64q7-5 14 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M34 62Q38 16 80 12Q112 10 106 62z" fill="#d62839"/>
-      <rect x="30" y="54" width="80" height="17" rx="8.5" fill="#fff"/>
-      <circle cx="98" cy="14" r="10" fill="#fff"/>
-    </svg>
-    <svg class="tree" viewBox="0 0 150 196" width="170">
-      <polygon class="star" points="75,6 81,24 100,24 85,35 91,53 75,42 59,53 65,35 50,24 69,24" fill="#ffe28a"/>
-      <polygon points="75,30 118,88 32,88" fill="#1f7a4d"/>
-      <polygon points="75,58 128,128 22,128" fill="#18683f"/>
-      <polygon points="75,88 138,166 12,166" fill="#145634"/>
-      <rect x="66" y="166" width="18" height="22" fill="#6b3f1d"/>
-      <path d="M50 66Q75 82 100 66M38 104Q75 124 112 104M26 144Q75 168 124 144" stroke="#ffe28a" stroke-width="2" fill="none" stroke-dasharray="1 7" stroke-linecap="round"/>
-      <circle class="orn" cx="68" cy="74" r="5" fill="#ff4d5e" style="color:#ff4d5e"/>
-      <circle class="orn" cx="88" cy="98" r="5" fill="#ffd166" style="color:#ffd166;animation-delay:-1s"/>
-      <circle class="orn" cx="56" cy="114" r="5" fill="#7ad7ff" style="color:#7ad7ff;animation-delay:-2s"/>
-      <circle class="orn" cx="98" cy="124" r="5" fill="#ff9ff3" style="color:#ff9ff3;animation-delay:-.5s"/>
-      <circle class="orn" cx="40" cy="150" r="5" fill="#5ee0a0" style="color:#5ee0a0;animation-delay:-1.5s"/>
-      <circle class="orn" cx="76" cy="148" r="5" fill="#ff4d5e" style="color:#ff4d5e;animation-delay:-2.4s"/>
-      <circle class="orn" cx="112" cy="154" r="5" fill="#ffd166" style="color:#ffd166;animation-delay:-.8s"/>
-    </svg>
-    <svg class="gifts" viewBox="0 0 120 120" width="120">
-      <rect x="8" y="60" width="62" height="56" rx="4" fill="#2e86de"/><rect x="34" y="60" width="10" height="56" fill="#ffd166"/><rect x="8" y="80" width="62" height="9" fill="#ffd166"/>
-      <path d="M39 60q-18-22-6-26 12-2 6 26zM39 60q18-22 6-26-12-2-6 26z" fill="#ffd166"/>
-      <rect x="64" y="78" width="48" height="38" rx="4" fill="#d62839"/><rect x="82" y="78" width="9" height="38" fill="#fff"/><rect x="64" y="92" width="48" height="8" fill="#fff"/>
-      <path d="M86 78q-14-16-4-19 9-1 4 19zM86 78q14-16 4-19-9-1-4 19z" fill="#fff"/>
+  <!-- Winter Pine Horizon -->
+  <div class="horizon" aria-hidden="true">
+    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+      <path class="hill-back" d="M0,120 Q240,65 520,105 T1040,95 T1440,115 L1440,160 L0,160 Z"/>
+      <path class="hill-front" d="M0,132 Q360,92 720,128 T1440,122 L1440,160 L0,160 Z"/>
+      <g class="sil-trees" opacity="0.55">
+        <polygon points="72,126 92,72 112,126"/>
+        <polygon points="108,128 125,84 142,128"/>
+        <polygon points="1290,125 1312,68 1334,125"/>
+        <polygon points="1335,127 1352,82 1369,127"/>
+        <polygon points="1368,129 1388,76 1408,129"/>
+      </g>
     </svg>
   </div>
 
-  <div class="stage" id="stage">
-    <div class="card" id="card">
-      <div class="face">
-        <div class="holly" aria-hidden="true"><span>🔔</span><span>⭐</span><span>🔔</span></div>
-        <p class="merry">Merry Christmas</p>
-        <p class="to">To my dearest</p>
-        <p class="name" id="nameOut">Someone Special</p>
-        <p class="wish">May your life be filled with light, laughter and lots of joy. Merry Christmas!</p>
-        <p class="from" id="fromOut"></p>
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <a class="brand" href="./" id="brandLink" aria-label="Everglow Noël Home">
+      <span class="brand-star" aria-hidden="true">✦</span>
+      <span class="brand-name">Everglow Noël</span>
+    </a>
+    <div class="topbar-actions">
+      <button class="pill-btn" id="musicBtn" type="button" aria-pressed="false" title="Toggle Christmas music box">
+        <span class="pill-icon" aria-hidden="true">♪</span>
+        <span id="musicLabel">Music Off</span>
+      </button>
+      <button class="pill-btn pill-gold" id="modeToggleBtn" type="button">
+        <span class="pill-icon" aria-hidden="true">✉</span>
+        <span id="modeToggleLabel">Preview Gift</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- RECIPIENT / UNWRAP VIEW -->
+  <section class="unwrap-view" id="unwrapView" hidden aria-label="Unwrap your Christmas gift card">
+    <div class="unwrap-intro" id="unwrapIntro">
+      <p class="eyebrow">✦ Special Holiday Delivery ✦</p>
+      <h1 class="unwrap-heading">A Christmas Gift for <span id="envRecipientName">Someone Special</span></h1>
+      <p class="unwrap-sub" id="envSenderLine">Sent with warmth and holiday cheer</p>
+    </div>
+
+    <!-- Closed / Opening Wax-Sealed Envelope -->
+    <div class="envelope-stage" id="envelopeStage">
+      <button class="envelope-btn" id="openEnvelopeBtn" type="button" aria-label="Open your wax-sealed Christmas card">
+        <div class="envelope" id="envelope">
+          <div class="env-back"></div>
+          <div class="env-letter-peek">
+            <span>Merry Christmas</span>
+          </div>
+          <div class="env-front"></div>
+          <div class="env-flap"></div>
+          <div class="wax-seal" id="waxSeal">
+            <span class="wax-emblem" id="waxSealIcon" aria-hidden="true">❄️</span>
+          </div>
+        </div>
+        <span class="tap-cue">Tap the wax seal to open your card</span>
+      </button>
+    </div>
+
+    <!-- Revealed Gift Card & Bonus Gift -->
+    <div class="reveal-stage" id="revealStage" hidden>
+      <div class="reveal-grid">
+        <div class="reveal-card-col">
+          <div class="card-stage" id="revealCardStage">
+            <!-- Cloned/Synced live card mounts or shares render via JS -->
+          </div>
+        </div>
+
+        <div class="reveal-gift-col">
+          <div class="bonus-gift-box" id="bonusGiftBox">
+            <div class="gift-badge-top">Included Holiday Keepsake</div>
+            <div class="gift-visual" id="giftVisual" aria-hidden="true">
+              <div class="gift-lid"></div>
+              <div class="gift-base"></div>
+              <div class="gift-ribbon-v"></div>
+              <div class="gift-ribbon-h"></div>
+              <span class="gift-icon-pop" id="giftIconPop">☕</span>
+            </div>
+            <h2 class="gift-title" id="giftTitle">A Warm Mug of Spiced Cocoa</h2>
+            <p class="gift-desc" id="giftDesc">Tap below to unwrap your little holiday keepsake.</p>
+            <button class="cta-btn" id="unwrapGiftBtn" type="button">🎁 Unwrap Keepsake</button>
+          </div>
+
+          <div class="reveal-actions">
+            <button class="secondary-btn" id="revealDownloadBtn" type="button">⬇ Save Card as PNG</button>
+            <button class="secondary-btn" id="replyCardBtn" type="button">💌 Send a Card Back</button>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="panel">
-    <label>Their name
-      <input type="text" id="nameIn" maxlength="24" placeholder="e.g. Riya" autocomplete="off">
-    </label>
-    <label>Your name (optional)
-      <input type="text" id="fromIn" maxlength="24" placeholder="With love..." autocomplete="off">
-    </label>
-    <button class="btn" id="share" type="button">🎁 Share Card</button>
-    <p class="msg" id="msg" role="status"></p>
-  </div>
-</main>
-<script src="script.js"></script>
+  <!-- STUDIO VIEW (CREATOR MODE) -->
+  <main class="studio-view" id="studioView">
+    <section class="hero-banner">
+      <div class="hero-ornaments" aria-hidden="true">
+        <svg class="hero-tree" viewBox="0 0 120 140" width="64" height="74">
+          <polygon class="tree-star" points="60,4 65,18 80,18 68,27 72,41 60,33 48,41 52,27 40,18 55,18" fill="#f7d881"/>
+          <polygon points="60,24 92,68 28,68" fill="#1d6f49"/>
+          <polygon points="60,46 102,96 18,96" fill="#175c3c"/>
+          <polygon points="60,68 110,122 10,122" fill="#124a30"/>
+          <rect x="53" y="122" width="14" height="14" rx="2" fill="#6b3e1e"/>
+          <circle class="t-bulb" cx="54" cy="54" r="3.5" fill="#ff5e6c" style="color:#ff5e6c"/>
+          <circle class="t-bulb" cx="72" cy="74" r="3.5" fill="#ffd166" style="color:#ffd166;animation-delay:-.8s"/>
+          <circle class="t-bulb" cx="44" cy="86" r="3.5" fill="#7ad7ff" style="color:#7ad7ff;animation-delay:-1.4s"/>
+          <circle class="t-bulb" cx="78" cy="106" r="3.5" fill="#ff9ff3" style="color:#ff9ff3;animation-delay:-.4s"/>
+          <circle class="t-bulb" cx="38" cy="112" r="3.5" fill="#ffe28a" style="color:#ffe28a;animation-delay:-1.9s"/>
+        </svg>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">✦ Handcrafted Christmas Greetings ✦</p>
+        <h1>Send a Warm Christmas Card</h1>
+        <p class="hero-sub">Customise a keepsake card with falling snow, a wax-sealed envelope reveal, and a cosy virtual gift for someone you love.</p>
+      </div>
+    </section>
+
+    <div class="studio-grid">
+      <!-- LEFT: LIVE 3D CARD STAGE -->
+      <section class="stage-column" aria-label="Live card preview">
+        <div class="card-stage" id="cardStage">
+          <article class="card-3d" id="card3d" aria-live="polite">
+            <div class="card-frame">
+              <div class="card-surface">
+                <div class="card-sheen" aria-hidden="true"></div>
+                <div class="corner-filigree tl" aria-hidden="true"></div>
+                <div class="corner-filigree tr" aria-hidden="true"></div>
+                <div class="corner-filigree bl" aria-hidden="true"></div>
+                <div class="corner-filigree br" aria-hidden="true"></div>
+
+                <div class="card-crest" aria-hidden="true">
+                  <span class="crest-line"></span>
+                  <span class="crest-icon" id="cardCrestIcon">❄️</span>
+                  <span class="crest-line"></span>
+                </div>
+
+                <p class="card-merry">Merry Christmas</p>
+                <p class="card-salutation">Dearest</p>
+                <p class="card-recipient" id="cardToOut">Someone Special</p>
+                <p class="card-wish" id="cardMsgOut">May your holidays sparkle with moments of love, laughter, and goodwill, and may the year ahead glow with warmth and joy.</p>
+                <p class="card-from" id="cardFromOut"></p>
+
+                <div class="card-gift-pill" id="cardGiftBadge">
+                  <span id="cardGiftIcon" aria-hidden="true">☕</span>
+                  <span id="cardGiftText">With Spiced Hot Cocoa</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="stage-quick-actions">
+          <button class="secondary-btn" id="previewUnwrapBtn" type="button">✨ Preview Envelope Reveal</button>
+          <button class="secondary-btn" id="downloadPngBtn" type="button">⬇ Save Card PNG</button>
+        </div>
+      </section>
+
+      <!-- RIGHT: CUSTOMIZER PANEL -->
+      <section class="customizer-panel" aria-label="Card customisation controls">
+        <!-- Theme Picker -->
+        <div class="control-group">
+          <span class="group-label">1. Choose Card Style</span>
+          <div class="swatch-grid" role="radiogroup" aria-label="Card theme">
+            <button class="swatch-btn is-active" type="button" data-theme-pick="crimson" role="radio" aria-checked="true">
+              <span class="swatch-dot sw-crimson"></span>
+              <span>Crimson Velvet</span>
+            </button>
+            <button class="swatch-btn" type="button" data-theme-pick="winter" role="radio" aria-checked="false">
+              <span class="swatch-dot sw-winter"></span>
+              <span>Midnight Frost</span>
+            </button>
+            <button class="swatch-btn" type="button" data-theme-pick="nordic" role="radio" aria-checked="false">
+              <span class="swatch-dot sw-nordic"></span>
+              <span>Nordic Pine</span>
+            </button>
+            <button class="swatch-btn" type="button" data-theme-pick="champagne" role="radio" aria-checked="false">
+              <span class="swatch-dot sw-champagne"></span>
+              <span>Champagne Gold</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Names -->
+        <div class="control-row">
+          <label class="field">
+            <span class="field-label">To (Their Name)</span>
+            <input type="text" id="toInput" maxlength="32" placeholder="e.g. Emma, Liam, Mom" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-label">From (Your Name)</span>
+            <input type="text" id="fromInput" maxlength="32" placeholder="e.g. With love, Alex" autocomplete="off">
+          </label>
+        </div>
+
+        <!-- Message Presets & Textarea -->
+        <div class="control-group">
+          <div class="group-header">
+            <span class="group-label">2. Personal Message</span>
+            <span class="char-count" id="charCount">139 / 220</span>
+          </div>
+          <div class="preset-chips" aria-label="Message templates">
+            <button class="chip-btn is-active" type="button" data-preset="classic">✨ Classic Warmth</button>
+            <button class="chip-btn" type="button" data-preset="romantic">❤️ Romantic</button>
+            <button class="chip-btn" type="button" data-preset="family">🏡 Family</button>
+            <button class="chip-btn" type="button" data-preset="friend">🥂 Best Friend</button>
+            <button class="chip-btn" type="button" data-preset="cozy">🎄 Cozy &amp; Sweet</button>
+          </div>
+          <textarea id="msgInput" rows="3" maxlength="220" placeholder="Write a heartfelt Christmas wish...">May your holidays sparkle with moments of love, laughter, and goodwill, and may the year ahead glow with warmth and joy.</textarea>
+        </div>
+
+        <!-- Virtual Gift & Wax Seal -->
+        <div class="control-group">
+          <span class="group-label">3. Tuck in a Virtual Keepsake</span>
+          <div class="option-grid" id="giftPicker" role="radiogroup" aria-label="Virtual gift">
+            <button class="opt-btn is-active" type="button" data-gift="cocoa" role="radio" aria-checked="true">
+              <span class="opt-ico">☕</span><span>Hot Cocoa</span>
+            </button>
+            <button class="opt-btn" type="button" data-gift="star" role="radio" aria-checked="false">
+              <span class="opt-ico">⭐</span><span>Golden Star</span>
+            </button>
+            <button class="opt-btn" type="button" data-gift="scarf" role="radio" aria-checked="false">
+              <span class="opt-ico">🧣</span><span>Cozy Scarf</span>
+            </button>
+            <button class="opt-btn" type="button" data-gift="truffles" role="radio" aria-checked="false">
+              <span class="opt-ico">🎁</span><span>Truffle Box</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="group-label">4. Wax Seal Emblem</span>
+          <div class="option-grid" id="sealPicker" role="radiogroup" aria-label="Wax seal emblem">
+            <button class="opt-btn is-active" type="button" data-seal="snowflake" role="radio" aria-checked="true">
+              <span class="opt-ico">❄️</span><span>Snowflake</span>
+            </button>
+            <button class="opt-btn" type="button" data-seal="holly" role="radio" aria-checked="false">
+              <span class="opt-ico">🌿</span><span>Holly</span>
+            </button>
+            <button class="opt-btn" type="button" data-seal="heart" role="radio" aria-checked="false">
+              <span class="opt-ico">❤️</span><span>Heart</span>
+            </button>
+            <button class="opt-btn" type="button" data-seal="tree" role="radio" aria-checked="false">
+              <span class="opt-ico">🎄</span><span>Pine Tree</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Share CTA -->
+        <div class="share-dock">
+          <button class="cta-btn cta-full" id="copyLinkBtn" type="button">
+            <span>🎁 Copy Personalised Gift Link</span>
+          </button>
+          <button class="secondary-btn share-native-btn" id="shareBtn" type="button">
+            <span>📤 Share Card</span>
+          </button>
+          <p class="status-msg" id="statusMsg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made for sharing warmth across every mile ✦ Merry Christmas</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
